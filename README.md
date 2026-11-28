@@ -64,7 +64,7 @@ The main objective is to support road inspection and maintenance planning by pro
 
 - **Course Code:** CSE 466.5
 - **Course Title:** Python Project
-- **Section:** 5
+- **Section:** 05
 - **University:** East Delta University
 - **Course Instructor:** Sourav Adhikary
 
