@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛣️ Road Damage Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>🛣️ Road Damage Detection</h1>
+        <p>Upload a road photo to check it for potholes.</p>
+
+        <!-- Buttons -->
+        <div class="tabs">
+            <button id="chooseBtn">📂 Choose Photo</button>
+            <button id="predictBtn" class="active">🔍 Analyze</button>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="section">
+            <div id="dropZone">
+                <p>📂 Drag & Drop or Click to Upload</p>
+            </div>
+            <input type="file" id="mediaUpload" accept="image/*" hidden>
+        </div>
+
+        <div id="loader" class="hidden">⏳ Processing...</div>
+
+        <!-- Answer: pothole found / no pothole / error -->
+        <div id="message" class="hidden" role="status"></div>
+
+        <!-- Output -->
+        <div class="output">
+
+            <!-- Header + Download Button -->
+            <div class="output-header">
+                <h3>Detection Summary</h3>
+                <button id="downloadBtn">⬇ Download Result</button>
+            </div>
+
+            <div class="counter-grid">
+                <div>Longitudinal Crack: <span id="D00">0</span></div>
+                <div>Transverse Crack: <span id="D10">0</span></div>
+                <div>Alligator Crack: <span id="D20">0</span></div>
+                <div>Pothole: <span id="D40">0</span></div>
+
+                <div class="full-width">
+                    Other Corruption: <span id="OTHER">0</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
