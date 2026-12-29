@@ -1,4 +1,4 @@
-# Import Libraries
+
 from flask import Flask, render_template, request, jsonify, url_for
 from ultralytics import YOLO
 import cv2
@@ -6,11 +6,10 @@ import numpy as np
 import os
 import uuid
 
-# App Configuration
+
 app = Flask(__name__)
 
-# Folders are found relative to this file, so the site works
-# no matter which folder VS Code runs it from
+
 UPLOAD_FOLDER = os.path.join(app.static_folder, "uploads")
 RESULT_FOLDER = os.path.join(app.static_folder, "results")
 MODEL_PATH = os.path.join(app.root_path, "best.pt")
@@ -18,7 +17,7 @@ MODEL_PATH = os.path.join(app.root_path, "best.pt")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(RESULT_FOLDER, exist_ok=True)
 
-# CLASS NAME → CODE MAP (names must match data.yaml)
+
 CLASS_MAP = {
     "Longitudinal Crack": "D00",
     "Transverse Crack": "D10",
@@ -26,11 +25,10 @@ CLASS_MAP = {
     "Pothole": "D40"
 }
 
-# YOLO model, loaded the first time a photo is analyzed
+
 model = None
 
 
-# Helper Function → Load YOLO Model
 def get_model():
     global model
 
@@ -40,7 +38,7 @@ def get_model():
     return model
 
 
-# Helper Function → Count Classes
+
 def count_detections(result):
 
     counts = {
@@ -58,13 +56,13 @@ def count_detections(result):
     return counts
 
 
-# Routes
+
 @app.route("/")
 def index():
     return render_template("index.html")
 
 
-# IMAGE PREDICTION
+
 @app.route("/predict_image", methods=["POST"])
 def predict_image():
 
@@ -105,8 +103,6 @@ def predict_image():
     })
 
 
-# ==========================================
-# Run App
-# ==========================================
+
 if __name__ == "__main__":
     app.run(debug=True)
