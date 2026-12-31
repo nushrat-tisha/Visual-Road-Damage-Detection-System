@@ -4,57 +4,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🛣️ Road Damage Detection</title>
+    <title>Road Damage Detection</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <div class="card">
-        <h1>🛣️ Road Damage Detection</h1>
-        <p>Upload a road photo to check it for potholes.</p>
+    <header>
+        <h1>Road Damage Detection</h1>
+        <p>Upload a road photo to check it for potholes and cracks.</p>
+    </header>
 
-        <!-- Buttons -->
-        <div class="tabs">
-            <button id="chooseBtn">📂 Choose Photo</button>
-            <button id="predictBtn" class="active">🔍 Analyze</button>
-        </div>
+    <main>
 
-        <!-- Upload Section -->
-        <div class="section">
-            <div id="dropZone">
-                <p>📂 Drag & Drop or Click to Upload</p>
-            </div>
-            <input type="file" id="mediaUpload" accept="image/*" hidden>
-        </div>
-
-        <div id="loader" class="hidden">⏳ Processing...</div>
-
-        <!-- Answer: pothole found / no pothole / error -->
-        <div id="message" class="hidden" role="status"></div>
-
-        <!-- Output -->
-        <div class="output">
-
-            <!-- Header + Download Button -->
-            <div class="output-header">
-                <h3>Detection Summary</h3>
-                <button id="downloadBtn">⬇ Download Result</button>
-            </div>
-
-            <div class="counter-grid">
-                <div>Longitudinal Crack: <span id="D00">0</span></div>
-                <div>Transverse Crack: <span id="D10">0</span></div>
-                <div>Alligator Crack: <span id="D20">0</span></div>
-                <div>Pothole: <span id="D40">0</span></div>
-
-                <div class="full-width">
-                    Other Corruption: <span id="OTHER">0</span>
+       
+        <section class="billboard">
+            <div class="board">
+                <div id="dropZone" role="button" tabindex="0" aria-label="Choose a road photo">
+                    <div class="hint">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M5 11h38v27H5z M5 32l11-11 10 10 6-6 11 10" />
+                            <circle cx="33" cy="18.5" r="2.5" />
+                        </svg>
+                        <strong>Drop a road photo here</strong>
+                        <span>or click to choose one</span>
+                    </div>
                 </div>
+
+                <div id="loader" class="hidden"><span>Checking the road…</span></div>
             </div>
 
-        </div>
-    </div>
+            <input type="file" id="mediaUpload" accept="image/*" hidden>
+        </section>
+
+        <!-- Results -->
+        <section class="panel">
+
+            <div class="buttons">
+                <button id="chooseBtn">Choose Photo</button>
+                <button id="predictBtn">Analyze</button>
+            </div>
+
+          
+            <div id="message" role="status">Your result will show here.</div>
+
+            <div class="count">
+                <div class="count" style="display:none">
+                <span id="potholeCount">0</span>
+            </div>
+
+            <div class="count">
+                <div class="count" style="display:none">
+                <span id="crackCount">0</span>
+            </div>
+
+          
+            <ul id="crackTypes"></ul>
+
+            <button id="downloadBtn" disabled>Download Result</button>
+        </section>
+
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
