@@ -7,8 +7,11 @@ This project aims to develop a Python-based web application that automatically d
 The main objective is to support road inspection and maintenance planning by providing automated road damage detection and clear visual results.
 ## Website Screenshots
 
+### Homepage & Image Upload Page
+![Home and Upload Page](screenshots/Home%20%26%20upload%20page.jpeg)
+
 ### Road Damage Detection Result
-![Detection Result](screenshots/detection-result.webp)
+![Detection Result](screenshots/detection%20result.jpeg)
 
 ## Implemented Features
 
