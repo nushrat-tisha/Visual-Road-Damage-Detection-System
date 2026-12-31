@@ -83,7 +83,7 @@ Results on the 199 test photos at a confidence limit of 25%:
 
    python app.py
 
-3. Open your browser and visit:
+3. Open browser and visit:
 
    http://127.0.0.1:5000
 ## Limitations
