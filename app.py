@@ -18,14 +18,6 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(RESULT_FOLDER, exist_ok=True)
 
 
-CLASS_MAP = {
-    "Longitudinal Crack": "D00",
-    "Transverse Crack": "D10",
-    "Alligator Crack": "D20",
-    "Pothole": "D40"
-}
-
-
 model = None
 
 
@@ -39,21 +31,11 @@ def get_model():
 
 
 
-def count_detections(result):
-
-    counts = {
-        "D00": 0,   # Longitudinal
-        "D10": 0,   # Transverse
-        "D20": 0,   # Alligator
-        "D40": 0,   # Pothole
-        "OTHER": 0
-    }
-
-    for cls in result.boxes.cls.tolist():
-        name = result.names[int(cls)]
-        counts[CLASS_MAP.get(name, "OTHER")] += 1
-
-    return counts
+def pothole_classes(yolo):
+    return [
+        number for number, name in yolo.names.items()
+        if name.strip().lower().startswith("pothole")
+    ]
 
 
 
@@ -62,7 +44,7 @@ def index():
     return render_template("index.html")
 
 
-
+# IMAGE PREDICTION
 @app.route("/predict_image", methods=["POST"])
 def predict_image():
 
@@ -71,7 +53,7 @@ def predict_image():
     if file is None or file.filename == "":
         return jsonify({"error": "Please choose a photo first."}), 400
 
-    # Read the photo (None means the file is not a picture we can open)
+    
     data = np.frombuffer(file.read(), np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
 
@@ -87,22 +69,30 @@ def predict_image():
             "error": "No trained model yet. Train the model, then put best.pt next to app.py."
         }), 503
 
-    # Unique filename (avoids overwrite)
+    potholes = pothole_classes(yolo)
+
+    if not potholes:
+        return jsonify({
+            "error": "This best.pt has no pothole class. Please use your pothole model."
+        }), 503
+
+    
     filename = str(uuid.uuid4()) + ".jpg"
     cv2.imwrite(os.path.join(UPLOAD_FOLDER, filename), image)
 
-    # Run YOLO detection
-    result = yolo(image)[0]
+  
+    result = yolo(image, classes=potholes)[0]
 
-    # Annotated image
+  
     cv2.imwrite(os.path.join(RESULT_FOLDER, filename), result.plot())
 
     return jsonify({
         "result_image": url_for("static", filename="results/" + filename),
-        "counts": count_detections(result)
+        "potholes": len(result.boxes)
     })
 
 
+#Run App
 
 if __name__ == "__main__":
     app.run(debug=True)
